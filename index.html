@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">Nafti Farouk CV | Executive Project Manager</title>
+<link rel="stylesheet" href="landing.css?v=2.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* FINAL MANUS ULTIMATE FIX: Absolute Coverage & No Conflict */
+  #manus-hero-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 1 !important;
+    position: relative !important;
+  }
+
+  #manus-circle-wrapper {
+    width: 380px !important; 
+    height: 380px !important;
+    background: transparent !important; /* NO BACKGROUND */
+    border: none !important; /* NO BORDER */
+    border-radius: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: none !important; /* NO SHADOW ON WRAPPER */
+    animation: manusFloatFinal 4s ease-in-out infinite !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    position: relative !important;
+  }
+
+  #manus-logo-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4)) !important; /* SHADOW ON LOGO ITSELF */
+  }
+
+  @keyframes manusFloatFinal {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @media (max-width: 768px) {
+    #manus-circle-wrapper {
+      width: 260px !important;
+      height: 260px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="logo.png" alt="CV_FIKO Pro" class="logo-img">
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+    <i class="fas fa-bars"></i>
+  </button>
+  <nav class="nav-menu">
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#experience" data-i18n="nav_experience">Experience</a>
+    <a href="#education" data-i18n="nav_education">Education</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">
+      <i class="fas fa-globe"></i> <span id="lang-text">AR</span>
+    </button>
+    <a href="builder.html" class="start" data-i18n="start_now"><i class="fas fa-rocket"></i> Start Now</a>
+  </div>
+</header>
+
+<style>
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .header-actions .start {
+      display: none; /* Hide "Start Now" button on very small screens to save space, or keep it if space allows */
+    }
+    .nav-menu.active ~ .header-actions {
+       /* Optional: show actions when menu is open */
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('menu-toggle').addEventListener('click', function() {
+    document.querySelector('.nav-menu').classList.toggle('active');
+    const icon = this.querySelector('i');
+    if (icon.classList.contains('fa-bars')) {
+      icon.classList.remove('fa-bars');
+      icon.classList.add('fa-times');
+    } else {
+      icon.classList.remove('fa-times');
+      icon.classList.add('fa-bars');
+    }
+  });
+</script>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 data-i18n="hero_name">Nafti Farouk</h1>
+    <h2 data-i18n="hero_title">Executive Project Manager | Strategic Leadership</h2>
+    <p data-i18n="hero_desc">Over 15 years of experience in managing major infrastructure projects and urban development. Specialized in leading teams and achieving strategic goals with high efficiency.</p>
+    <div class="hero-buttons">
+      <a href="builder.html" class="cta primary" data-i18n="btn_build"><i class="fas fa-edit"></i> Build CV</a>
+      <a href="cover-letter.html" class="cta secondary" data-i18n="btn_cover"><i class="fas fa-envelope"></i> Cover Letter</a>
+      <a href="ats-checker.html" class="cta accent" data-i18n="btn_ats"><i class="fas fa-check-circle"></i> ATS Checker</a>
+    </div>
+  </div>
+  <div id="manus-hero-container">
+    <div id="manus-circle-wrapper">
+      <img src="logo.png" alt="CV_FIKO Logo" id="manus-logo-img">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <h2 data-i18n="about_title">Professional Summary</h2>
+    <p data-i18n="about_p1">Executive and project management professional with over 15 years of experience in leading and executing major infrastructure projects and urban development initiatives. Proven track record in managing multidisciplinary teams and achieving strategic goals within timeframes and budgets.</p>
+    <p data-i18n="about_p2">Possesses advanced skills in risk identification and mitigation, resource efficiency optimization, and sustainable business strategy development. Strong academic background including an Executive Master in Public Administration (EMPA) and a degree in Applied Chemical Engineering.</p>
+  </div>
+</section>
+
+<section id="experience" class="experience">
+  <div class="container">
+    <h2 data-i18n="exp_title">Work Experience</h2>
+    <div class="experience-item">
+      <div class="exp-header">
+        <h3 data-i18n="exp_role">Manager</h3>
+        <span class="company" data-i18n="exp_company">Aramco Oil Industries</span>
+      </div>
+      <p class="location"><i class="fas fa-map-marker-alt"></i> <span data-i18n="exp_location">Saudi Arabia</span></p>
+      <ul class="exp-list">
+        <li data-i18n="exp_l1">Leading multidisciplinary teams to ensure strategic project goals are met</li>
+        <li data-i18n="exp_l2">Overseeing coordinated tracking activities and conducting periodic customer assessments</li>
+        <li data-i18n="exp_l3">Building internal capacity through training new employees</li>
+        <li data-i18n="exp_l4">Developing sustainable strategies to enhance professional work environments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="education">
+  <div class="container">
+    <h2 data-i18n="edu_title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3 data-i18n="edu_m_title">Executive Master's Degree</h3>
+        <p class="degree" data-i18n="edu_m_deg">Public Administration (EMPA)</p>
+        <p class="institution" data-i18n="edu_m_inst">King Abdulaziz University, Jeddah</p>
+        <p class="year">2012 – 2013</p>
+        <p class="gpa" data-i18n="edu_m_gpa">GPA: 4.93 out of 5.00</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">
+          <i class="fas fa-flask"></i>
+        </div>
+        <h3 data-i18n="edu_b_title">Bachelor's Degree</h3>
+        <p class="degree" data-i18n="edu_b_deg">Applied Chemical Engineering</p>
+        <p class="institution" data-i18n="edu_b_inst">King Fahd University of Petroleum and Minerals</p>
+        <p class="year">1995 – 1999</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="container">
+    <h2 data-i18n="skills_title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3 data-i18n="skills_c1">Leadership Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="s1">Major Project Management</span>
+          <span class="skill-tag" data-i18n="s2">Strategic Planning</span>
+          <span class="skill-tag" data-i18n="s3">Team Leadership</span>
+          <span class="skill-tag" data-i18n="s4">Risk Identification</span>
+          <span class="skill-tag" data-i18n="s5">Resource Management</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3 data-i18n="skills_c2">Technical Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="s6">Advanced Computer Software</span>
+          <span class="skill-tag" data-i18n="s7">Internet Platforms</span>
+          <span class="skill-tag" data-i18n="s8">Digital Communication</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3 data-i18n="skills_c3">Personal Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="s9">Effective Communication</span>
+          <span class="skill-tag" data-i18n="s10">Commitment & Seriousness</span>
+          <span class="skill-tag" data-i18n="s11">Organization</span>
+          <span class="skill-tag" data-i18n="s12">Teamwork</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 data-i18n="contact_title">Contact Us</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span data-i18n="contact_loc">Algeria - Laghouat</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>naftielfarouk@gmail.com</span>
+      </div>
+      <div class="contact-item telegram-link">
+        <i class="fab fa-telegram"></i>
+        <a href="https://t.me/fikofly" target="_blank" data-i18n="contact_tg">Join our Telegram Channel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p data-i18n="footer_copy">&copy; 2025 Nafti Farouk - All Rights Reserved</p>
+    <p data-i18n="footer_platform">This CV was created using <strong>CV_FIKO</strong> - Professional CV Builder Platform</p>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  en: {
+    page_title: "Create your professional resume",
+    nav_about: "About",
+    nav_experience: "Experience",
+    nav_education: "Education",
+    nav_skills: "Skills",
+    nav_contact: "Contact",
+    start_now: "Start Now",
+    hero_name: "Create Your Professional CV",
+    hero_title: "🚀 Build a CV that opens doors to your dream job",
+    hero_desc: "Don't let a job opportunity slip away because of an ordinary CV. Turn your information into a professional, elegant CV ready for download in minutes. 🎯 Modern Templates • 🌍 Arabic / English • 📄 Professional PDF • ⚡ Fast & Easy",
+    btn_build: "Build CV",
+    btn_cover: "Cover Letter",
+    btn_ats: "ATS Checker",
+    about_title: "Professional Summary",
+    about_p1: "Executive and project management professional with over 15 years of experience in leading and executing major infrastructure projects and urban development initiatives. Proven track record in managing multidisciplinary teams and achieving strategic goals within timeframes and budgets.",
+    about_p2: "Possesses advanced skills in risk identification and mitigation, resource efficiency optimization, and sustainable business strategy development. Strong academic background including an Executive Master in Public Administration (EMPA) and a degree in Applied Chemical Engineering.",
+    exp_title: "Work Experience",
+    exp_role: "Manager",
+    exp_company: "Hassi Messaoud Oil Industries",
+    exp_location: "Algeria",
+    exp_l1: "Leading multidisciplinary teams to ensure strategic project goals are met",
+    exp_l2: "Overseeing coordinated tracking activities and conducting periodic customer assessments",
+    exp_l3: "Building internal capacity through training new employees",
+    exp_l4: "Developing sustainable strategies to enhance professional work environments",
+    edu_title: "Education",
+    edu_m_title: "Doctor's Degree",
+    edu_m_deg: "Public Administration (EMPA)",
+    edu_m_inst: "Ammar Tlidjy University - Laghouat",
+    edu_m_gpa: "GPA: 18.95 out of 20",
+    edu_b_title: "Bachelor's License",
+    edu_b_deg: "Applied Chemical Engineering",
+    edu_b_inst: "Boumerdes University of Hydrocarbons - Boumerdes",
+    skills_title: "Skills",
+    skills_c1: "Leadership Skills",
+    skills_c2: "Technical Skills",
+    skills_c3: "Personal Skills",
+    s1: "Major Project Management",
+    s2: "Strategic Planning",
+    s3: "Team Leadership",
+    s4: "Risk Identification",
+    s5: "Resource Management",
+    s6: "Advanced Computer Software",
+    s7: "Internet Platforms",
+    s8: "Digital Communication",
+    s9: "Effective Communication",
+    s10: "Commitment & Seriousness",
+    s11: "Organization",
+    s12: "Teamwork",
+    contact_title: "Contact Us",
+    contact_loc: "Algeria - Laghouat",
+    contact_tg: "Join our Telegram Channel",
+    footer_copy: "&copy; 2025 fikofly - All Rights Reserved",
+    footer_platform: "This CV was created using <strong>CV_FIKO</strong> - Professional CV Builder Platform"
+  },
+  ar: {
+    page_title: "أنشئ سيرتك الذاتية الاحترافية",
+    nav_about: "عني",
+    nav_experience: "الخبرات",
+    nav_education: "التعليم",
+    nav_skills: "المهارات",
+    nav_contact: "تواصل معنا",
+    start_now: "ابدأ الآن",
+    hero_name: "أنشئ سيرتك الذاتية الاحترافية",
+    hero_title: "🚀 أنشئ سيرتك الذاتية التي تفتح لك أبواب الوظائف",
+    hero_desc: "لا تدع فرصة عمل تضيع بسبب سيرة ذاتية عادية. حوّل معلوماتك إلى CV احترافي، أنيق، وجاهز للتحميل خلال دقائق. 🎯 قوالب حديثة • 🌍 عربي / إنجليزي • 📄 PDF احترافي • ⚡ سريع وسهل",
+    btn_build: "بناء السيرة الذاتية",
+    btn_cover: "رسالة تغطية",
+    btn_ats: "مدقق ATS",
+    about_title: "الملخص المهني",
+    about_p1: "مدير تنفيذي ومحترف في إدارة المشاريع يتمتع بخبرة تزيد عن 15 عاماً في قيادة وتنفيذ مشاريع البنية التحتية الكبرى ومبادرات التنمية المدنية. سجل حافل في إدارة فرق متعددة التخصصات وتحقيق الأهداف الاستراتيجية ضمن الأطر الزمنية والميزانيات المحددة.",
+    about_p2: "يمتلك مهارات متقدمة في تحديد المخاطر والتخفيف من آثارها، وتحسين كفاءة الموارد، وتطوير استراتيجيات عمل مستدامة. خلفية أكاديمية قوية تشمل ماجستير تنفيذي في الإدارة العامة (EMPA) ودرجة في الهندسة الكيميائية التطبيقية.",
+    exp_title: "الخبرات العملية",
+    exp_role: "مدير",
+    exp_company: "حاسي مسعود للصناعات النفطية",
+    exp_location: "الجزائر",
+    exp_l1: "قيادة فرق عمل متعددة التخصصات لضمان تحقيق أهداف المشاريع الاستراتيجية",
+    exp_l2: "إشراف على أنشطة التتبع المنسقة وإجراء تقييمات دورية للعملاء",
+    exp_l3: "بناء القدرات الداخلية من خلال تدريب الموظفين الجدد",
+    exp_l4: "تطوير استراتيجيات مستدامة لتعزيز بيئات العمل المهنية",
+    edu_title: "المؤهلات الأكاديمية",
+    edu_m_title: "درجة الدكتوراه",
+    edu_m_deg: "الإدارة العامة (EMPA)",
+    edu_m_inst: "جامعة عمار ثليجي - الأغواط",
+    edu_m_gpa: "المعدل: 18.95 من 20",
+    edu_b_title: "شهادة الليسانس",
+    edu_b_deg: "هندسة كيميائية تطبيقية",
+    edu_b_inst: "جامعة بومرداس للمحروقات - بومرداس",
+    skills_title: "المهارات",
+    skills_c1: "المهارات القيادية",
+    skills_c2: "المهارات التقنية",
+    skills_c3: "المهارات الشخصية",
+    s1: "إدارة المشاريع الكبرى",
+    s2: "التخطيط الاستراتيجي",
+    s3: "قيادة الفرق",
+    s4: "تحديد المخاطر",
+    s5: "إدارة الموارد",
+    s6: "برامج الحاسوب المتقدمة",
+    s7: "منصات الإنترنت",
+    s8: "التواصل الرقمي",
+    s9: "التواصل الفعال",
+    s10: "الالتزام والجدية",
+    s11: "التنظيم",
+    s12: "العمل الجماعي",
+    contact_title: "تواصل معنا",
+    contact_loc: "الجزائر - الأغواط",
+    contact_tg: "انضم لقناتنا على تليجرام",
+    footer_copy: "&copy; 2025   -fikofly- جميع الحقوق محفوظة",
+    footer_platform: "تم إنشاء هذه السيرة الذاتية باستخدام <strong>CV_FIKO</strong> - منصة بناء السير الذاتية الاحترافية"
+  },
+  fr: {
+    page_title: "Créez votre CV professionnel",
+    nav_about: "À propos",
+    nav_experience: "Expérience",
+    nav_education: "Éducation",
+    nav_skills: "Compétences",
+    nav_contact: "Contact",
+    start_now: "Commencer",
+    hero_name: "Créez votre CV professionnel",
+    hero_title: "🚀 Créez un CV qui vous ouvre les portes de l'emploi",
+    hero_desc: "Ne laissez pas une opportunité d'emploi vous échapper à cause d'un CV ordinaire. Transformez vos informations en un CV professionnel, élégant et prêt à être téléchargé en quelques minutes. 🎯 Modèles Modernes • 🌍 Arabe / Anglais • 📄 PDF Professionnel • ⚡ Rapide & Facile",
+    btn_build: "Créer CV",
+    btn_cover: "Lettre de Motivation",
+    btn_ats: "Vérificateur ATS",
+    about_title: "Résumé Professionnel",
+    about_p1: "Professionnel de la direction et de la gestion de projets avec plus de 15 ans d'expérience dans la direction et l'exécution de grands projets d'infrastructure et d'initiatives de développement urbain. Expérience prouvée dans la gestion d'équipes multidisciplinaires et l'atteinte d'objectifs stratégiques dans les délais et les budgets impartis.",
+    about_p2: "Possède des compétences avancées en identification et atténuation des risques, optimisation de l'efficacité des ressources et développement de stratégies commerciales durables. Solide formation académique comprenant un Master Exécutif en Administration Publique (EMPA) et un diplôme en Génie Chimique Appliqué.",
+    exp_title: "Expérience Professionnelle",
+    exp_role: "Directeur",
+    exp_company: "Hassi Messaoud Oil Industries",
+    exp_location: "Algérie",
+    exp_l1: "Direction d'équipes multidisciplinaires pour assurer l'atteinte des objectifs stratégiques des projets",
+    exp_l2: "Supervision des activités de suivi coordonnées et réalisation d'évaluations périodiques des clients",
+    exp_l3: "Renforcement des capacités internes par la formation des nouveaux employés",
+    exp_l4: "Développement de stratégies durables pour améliorer les environnements de travail professionnels",
+    edu_title: "Éducation",
+    edu_m_title: "Doctorat",
+    edu_m_deg: "Administration Publique (EMPA)",
+    edu_m_inst: "Université Ammar Tlidjy - Laghouat",
+    edu_m_gpa: "Moyenne: 18.95 sur 20",
+    edu_b_title: "Licence",
+    edu_b_deg: "Génie Chimique Appliqué",
+    edu_b_inst: "Université de Boumerdes des Hydrocarbures - Boumerdes",
+    skills_title: "Compétences",
+    skills_c1: "Compétences de Leadership",
+    skills_c2: "Compétences Techniques",
+    skills_c3: "Compétences Personnelles",
+    s1: "Gestion de Grands Projets",
+    s2: "Planification Stratégique",
+    s3: "Direction d'Équipe",
+    s4: "Identification des Risques",
+    s5: "Gestion des Ressources",
+    s6: "Logiciels Informatiques Avancés",
+    s7: "Plateformes Internet",
+    s8: "Communication Numérique",
+    s9: "Communication Efficace",
+    s10: "Engagement et Sérieux",
+    s11: "Organisation",
+    s12: "Travail d'Équipe",
+    contact_title: "Contactez-nous",
+    contact_loc: "Algérie - Laghouat",
+    contact_tg: "Rejoignez notre canal Telegram",
+    footer_copy: "&copy; 2025 fikofly - Tous droits réservés",
+    footer_platform: "Ce CV a été créé avec <strong>CV_FIKO</strong> - Plateforme professionnelle de création de CV"
+  }
+};
+
+let currentLang = localStorage.getItem('cv_fiko_lang') || 'en';
+const langOrder = ['en', 'ar', 'fr'];
+
+window.addEventListener('DOMContentLoaded', function() {
+  updateContent();
+});
+
+function toggleLanguage() {
+  const currentIndex = langOrder.indexOf(currentLang);
+  currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+  updateContent();
+}
+
+function updateContent() {
+  const html = document.documentElement;
+  const langText = document.getElementById('lang-text');
+  
+  html.lang = currentLang;
+  html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  localStorage.setItem('cv_fiko_lang', currentLang);
+  
+  const currentIndex = langOrder.indexOf(currentLang);
+  const nextLang = langOrder[(currentIndex + 1) % langOrder.length];
+  langText.innerText = nextLang.toUpperCase();
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[currentLang] && translations[currentLang][key]) {
+      if (el.tagName === 'TITLE') {
+        document.title = translations[currentLang][key];
+      } else {
+        el.innerHTML = translations[currentLang][key];
+      }
+    }
+  });
+  
+  document.body.style.display = 'none';
+  document.body.offsetHeight;
+  document.body.style.display = '';
+}
+</script>
+
+</body>
+</html>

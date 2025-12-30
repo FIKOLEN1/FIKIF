@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div id="content">
+        <h1>Test CV</h1>
+        <p>This is a test for mobile download.</p>
+    </div>
+    <button onclick="downloadOld()">Old Download</button>
+    <button onclick="downloadNew()">New Download (Blob)</button>
+
+    <script>
+        function downloadOld() {
+            const element = document.getElementById('content');
+            html2pdf().from(element).save();
+        }
+
+        function downloadNew() {
+            const element = document.getElementById('content');
+            const worker = html2pdf().from(element).toPdf().output('blob').then((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'test.pdf';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                }, 100);
+            });
+        }
+    </script>
+</body>
+</html>

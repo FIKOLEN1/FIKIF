@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV_FIKO - Professional CV Builder</title>
+<link rel="stylesheet" href="builder.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/cropperjs/dist/cropper.css">
+<script>
+  // Pre-render language check to avoid flash of wrong language
+  (function() {
+    const savedLang = localStorage.getItem('cv_fiko_lang') || 'en';
+    document.documentElement.lang = savedLang;
+    document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+  })();
+</script>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="logo">
+    <img src="logo.png" alt="CV_FIKO Pro" class="logo-img">
+  </div>
+  <div class="templates">
+    <button onclick="setTemplate(1)" class="template-btn active">Template 1</button>
+    <button onclick="setTemplate(2)" class="template-btn">Template 2</button>
+    <button onclick="setTemplate(3)" class="template-btn">Template 3</button>
+  </div>
+  <div class="top-actions">
+    <button class="pdf-btn" id="pdfBtn" onclick="downloadPDF()"><i class="fas fa-download"></i> Download PDF</button>
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+</header>
+
+<main class="builder">
+<aside class="form-panel">
+  <div class="form-section">
+    <h3><i class="fas fa-user"></i> Personal Info & Contact</h3>
+    
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="title">Job Title</label>
+      <input id="title" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="summary">Professional Summary</label>
+      <textarea id="summary" placeholder=""></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="uploadImage">Profile Picture</label>
+      <input type="file" id="uploadImage" accept="image/*">
+    </div>
+    
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="address">Address / Location</label>
+      <input id="address" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label>Birth Date</label>
+      <div class="date-inputs">
+        <input id="birthDay" type="number" min="1" max="31" placeholder="Day">
+        <input id="birthMonth" type="number" min="1" max="12" placeholder="Month">
+        <input id="birthYear" type="number" min="1900" max="2024" placeholder="Year">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="">-- Select --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="nationality">Nationality</label>
+      <input id="nationality" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label for="birthPlace">Birth Place</label>
+      <input id="birthPlace" type="text" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label id="socialLabel">Social Media & Links</label>
+      <div id="socialLinksList"></div>
+      <button onclick="addSocialLink()" class="btn-add" style="margin-top: 10px;"><i class="fas fa-plus"></i> <span id="addSocialText">Add Link</span></button>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+    <div id="experienceList"></div>
+    <button onclick="addExperience()" class="btn-add"><i class="fas fa-plus"></i> Add Experience</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+    <div id="educationList"></div>
+    <button onclick="addEducation()" class="btn-add"><i class="fas fa-plus"></i> Add Education</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-certificate"></i> Training & Certificates</h3>
+    <div id="coursesList"></div>
+    <button onclick="addCourse()" class="btn-add"><i class="fas fa-plus"></i> Add Course</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-star"></i> Professional Skills</h3>
+    <div id="skillsList"></div>
+    <button onclick="addSkill()" class="btn-add"><i class="fas fa-plus"></i> Add Skill</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-language"></i> Languages</h3>
+    <div id="languagesList"></div>
+    <button onclick="addLanguage()" class="btn-add"><i class="fas fa-plus"></i> Add Language</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-heart"></i> Hobbies</h3>
+    <div id="hobbiesList"></div>
+    <button onclick="addHobby()" class="btn-add"><i class="fas fa-plus"></i> Add Hobby</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+    <div id="projectsList"></div>
+    <button onclick="addProject()" class="btn-add"><i class="fas fa-plus"></i> Add Project</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-hands-helping"></i> Volunteer Work</h3>
+    <div id="volunteerList"></div>
+    <button onclick="addVolunteer()" class="btn-add"><i class="fas fa-plus"></i> Add Volunteer</button>
+  </div>
+
+  <div class="form-section">
+    <h3><i class="fas fa-user-check"></i> References</h3>
+    <div id="referencesList"></div>
+    <button onclick="addReference()" class="btn-add"><i class="fas fa-plus"></i> Add Reference</button>
+  </div>
+</aside>
+
+<section class="preview">
+  <div class="cv template-1" id="cvSections">
+    <div class="cv-header-new">
+      <div class="header-avatar-section">
+        <div class="avatar-wrapper">
+          <img id="avatar" class="avatar-circular">
+        </div>
+      </div>
+      <div class="header-info-section">
+        <div class="name-title-row">
+          <h1 id="cv-name">Your Name</h1>
+          <h2 id="cv-title">Job Title</h2>
+        </div>
+        <div class="contact-sidebar" id="cv-contact-sidebar"></div>
+      </div>
+    </div>
+
+    <div class="cv-section" id="summarySection">
+      <h3 class="section-title">Professional Summary</h3>
+      <p id="cv-summary"></p>
+    </div>
+
+    <div class="cv-section" id="experienceSection">
+      <h3 class="section-title">Work Experience</h3>
+      <div id="cv-experience"></div>
+    </div>
+
+    <div class="cv-section" id="educationSection">
+      <h3 class="section-title">Education</h3>
+      <div id="cv-education"></div>
+    </div>
+
+    <div class="cv-section" id="coursesSection">
+      <h3 class="section-title">Training & Certificates</h3>
+      <div id="cv-courses"></div>
+    </div>
+
+    <div class="cv-section" id="skillsSection">
+      <h3 class="section-title">Professional Skills</h3>
+      <div id="cv-skills"></div>
+    </div>
+
+    <div class="cv-section" id="languagesSection">
+      <h3 class="section-title">Languages</h3>
+      <div id="cv-languages"></div>
+    </div>
+
+    <div class="cv-section" id="hobbiesSection">
+      <h3 class="section-title">Hobbies</h3>
+      <div id="cv-hobbies"></div>
+    </div>
+
+    <div class="cv-section" id="projectsSection">
+      <h3 class="section-title">Projects</h3>
+      <div id="cv-projects"></div>
+    </div>
+
+    <div class="cv-section" id="volunteerSection">
+      <h3 class="section-title">Volunteer Work</h3>
+      <div id="cv-volunteer"></div>
+    </div>
+
+    <div class="cv-section" id="referencesSection">
+      <h3 class="section-title">References</h3>
+      <div id="cv-references"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="builder.js"></script>
+</body>
+</html>
